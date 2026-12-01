@@ -29,9 +29,9 @@ public class Juego {
     // Los objetos que hay en cada habitación.
     // TODO: (Skin) Rellenad esto con vuestros objetos
     private static String[][] objetosMapa = {
-            {null, null},           // Objetos en Habitación 0
-            {null, null},           // Objetos en Habitación 1
-            {"llave", "nota"},      // Objetos en Habitación 2
+            {"llave"},           // Objetos en el camino
+            {"Batería", "Gasolina"},           // Objetos en el taller
+            {"Bujía", "Ruedas"},      // Objetos en la caravana
     };
 
     // El inventario del jugador. Tamaño fijo.
@@ -62,7 +62,7 @@ public class Juego {
 
             // TODO 3: Leer el comando del usuario por teclado
             System.out.print("\n> ");
-            //String comando = ...;
+            String comando = scanner.nextLine();
 
             /*
             TODO 4: Crear un 'switch' o una estructura 'if-else if'
@@ -70,6 +70,29 @@ public class Juego {
              Debe gestionar como mínimo: "ayuda", "mirar", "inventario",
              "ir derecha", "ir izquierda", "coger [objeto]" y "salir".
              */
+            switch (comando) {
+                case "ayuda":
+
+                    break;
+                case "mirar":
+
+                    break;
+                case "inventario":
+
+                    break;
+                case "ir derecha":
+
+                    break;
+                case "ir izquierda":
+
+                    break;
+                case "coger":
+
+                    break;
+                case "salir":
+
+                    break;
+            }
 
 
         }
