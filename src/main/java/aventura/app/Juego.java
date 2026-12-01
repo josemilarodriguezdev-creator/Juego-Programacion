@@ -1,5 +1,6 @@
 package aventura.app;
 
+import java.util.Locale;
 import java.util.Scanner;
 
 /**
@@ -99,10 +100,18 @@ public class Juego {
 
                     break;
                 case "ir derecha":
-
+                    if (habitacionActual == habitaciones.length-1) {
+                        System.out.println("No hay mas habitaciones a la DERECHA");
+                    } else {
+                        habitacionActual++;
+                    }
                     break;
                 case "ir izquierda":
-
+                    if (habitacionActual == 0) {
+                        System.out.println("No hay mas habitaciones a la IZQUIERDA");
+                    } else {
+                        habitacionActual--;
+                    }
                     break;
                 case "coger":
 
@@ -118,7 +127,6 @@ public class Juego {
         System.out.println("¡Gracias por jugar!");
         scanner.close();
     }
-
 
     /*
     (Opcional - Buenas Prácticas)
