@@ -1,5 +1,6 @@
 package aventura.app;
 
+import java.util.Locale;
 import java.util.Scanner;
 
 /**
@@ -28,7 +29,7 @@ public class Juego {
     // Los objetos que hay en cada habitación.
     // TODO: (Skin) Rellenad esto con vuestros objetos
     private static String[][] objetosMapa = {
-            {"llave"},           // Objetos en el camino
+            {"Llave"},           // Objetos en el camino
             {"Batería", "Gasolina"},           // Objetos en el taller
             {"Bujía", "Ruedas"},      // Objetos en la caravana
     };
@@ -80,10 +81,18 @@ public class Juego {
 
                     break;
                 case "ir derecha":
-
+                    if (habitacionActual == habitaciones.length-1) {
+                        System.out.println("No hay mas habitaciones a la DERECHA");
+                    } else {
+                        habitacionActual++;
+                    }
                     break;
                 case "ir izquierda":
-
+                    if (habitacionActual == 0) {
+                        System.out.println("No hay mas habitaciones a la IZQUIERDA");
+                    } else {
+                        habitacionActual--;
+                    }
                     break;
                 case "coger":
 
