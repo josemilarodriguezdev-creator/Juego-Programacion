@@ -13,7 +13,7 @@ public class Juego {
     // --- NÚCLEO: Definición de Datos (FASE 1) ---
     // Esta parte os la damos HECHA. Es el "contrato" del núcleo.
 
-    private static String descripcionJuego = "No recuerdas muy bien cómo, pero te encuentras en un desguace y necesitas encontrar la forma de volver a casa, a lo lejos observas un coche que apenas logra arrancar, piensas que lo mejor es buscar en la zona piezas para repararlo. ";
+    private static String descripcionJuego = "No recuerdas muy bien cómo, pero te encuentras en un cuartillo ubicado en un desguace y necesitas encontrar la forma de volver a casa, a lo lejos observas un coche que apenas logra arrancar, piensas que lo mejor es buscar en la zona piezas para repararlo. ";
 
     // El mapa de habitaciones.
     // TODO: (Skin) ¡Rellenad esto con vuestras descripciones!
@@ -29,9 +29,11 @@ public class Juego {
     // Los objetos que hay en cada habitación.
     // TODO: (Skin) Rellenad esto con vuestros objetos
     private static String[][] objetosMapa = {
-            {"llave"},           // Objetos en el camino
+            {null},           // Objetos en el cuartillo
+            {"llaveTaller"},           // Objetos en el camino
             {"Batería", "Gasolina"},           // Objetos en el taller
-            {"Bujía", "Ruedas"},      // Objetos en la caravana
+            {"Bujía", "Ruedas"}, // Objetos en la caravana
+            {null} // objetos en la zona del coche
     };
 
     // El inventario del jugador. Tamaño fijo.
@@ -73,6 +75,22 @@ public class Juego {
             switch (comando) {
                 case "ayuda":
 
+                    System.out.println("==========================================");
+                    System.out.println("              MENU DE AYUDA               ");
+                    System.out.println("==========================================");
+                    System.out.println();
+                    System.out.println("COMANDOS DISPONIBLES:");
+                    System.out.println();
+                    System.out.println("ir derecha    - Ve a la habitacion derecha.");
+                    System.out.println("ir izquierda  - Ve a la habitacion izquierda.");
+                    System.out.println("mirar         - Describe la sala y sus objetos.");
+                    System.out.println("coger         - Guarda un objeto en el inventario.");
+                    System.out.println("inventario    - Muestra los objetos que tienes.");
+                    System.out.println("salir         - Termina el juego.");
+                    System.out.println();
+                    System.out.println("==========================================");
+
+
                     break;
                 case "mirar":
 
@@ -100,6 +118,7 @@ public class Juego {
         System.out.println("¡Gracias por jugar!");
         scanner.close();
     }
+
 
     /*
     (Opcional - Buenas Prácticas)
