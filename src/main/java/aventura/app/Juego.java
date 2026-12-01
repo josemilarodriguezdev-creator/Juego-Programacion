@@ -3,8 +3,9 @@ package aventura.app;
 import java.util.Scanner;
 
 /**
- * Clase principal del juego "Tu Propia Aventura"..
- * Esqueleto para la Misión 1 (UD1-UD3)..
+
++ * Clase principal del juego "Tu Propia Aventura".
+ * Esqueleto para la Misión 1 (UD1-UD3).
  * VUESTRO TRABAJO es rellenar todos los TODO
  */
 public class Juego {
@@ -12,16 +13,16 @@ public class Juego {
     // --- NÚCLEO: Definición de Datos (FASE 1) ---
     // Esta parte os la damos HECHA. Es el "contrato" del núcleo.
 
-    private static String descripcionJuego = "No sabes qué ha pasado. Justo cuando terminabas las clases te quedaste el último como siempre recogiendo tus cosas. " +
-            "Pero algo pasó. Lo último que recuerdas es que sentiste mucho frío y todo se volvió oscuro. Ahora estás en tu clase, pero es de noche y el instituto está cerrado." +
-            "¿Nadie te ha visto? ¿Por qué las limpiadoras no te han despertado?";
+    private static String descripcionJuego = "No recuerdas muy bien cómo, pero te encuentras en un desguace y necesitas encontrar la forma de volver a casa, a lo lejos observas un coche que apenas logra arrancar, piensas que lo mejor es buscar en la zona piezas para repararlo. ";
 
     // El mapa de habitaciones.
     // TODO: (Skin) ¡Rellenad esto con vuestras descripciones!
     private static String[] habitaciones = {
-            "Estás en tu aula, el aula 103. Hay una puerta a la DERECHA.",  // Posición 0
-            "Estás en el pasillo principal. Hay puertas a la DERECHA y a la IZQUIDA.", // Posición 1
-            "Estás en el aula 105. Hay una puerta a la IZQUIERDA y has visto una 'llave' en una mesa.", // Posición 2
+            "Estas en un cuartillo de madera. Hay una puerta a la DERECHA.",  // Posición 0 (Cuartillo)
+            "Estas en el inicio del camino. Hay un taller a la IZQUIERDA y una caravana a la DERECHA.",  // Posición 1 (Camino)
+            "Estas en un taller. Hay un camino a la DERECHA.",  // Posición 2 (Taller)
+            "Estas en una caravana abandonada. Hay un coche reparable a la DERECHA y un camino a la IZQUIERDA.",  // Posición 3 (Caravana)
+            "Estas en un coche. Hay una caravana a la IZQUIERDA.",  // Posición 4 (Coche)
             // Borra las habitaciones y escribe las tuyas
     };
 
