@@ -1,6 +1,7 @@
 package aventura.app;
 
 import java.util.Locale;
+import java.util.Objects;
 import java.util.Scanner;
 
 /**
@@ -115,6 +116,43 @@ public class Juego {
                     }
                     break;
                 case "coger":
+                    boolean siHayObjeto = false;
+                    for (int i = 0; i < objetosMapa[i].length; i++) {
+                        if (objetosMapa[habitacionActual][i] == null) {
+                            siHayObjeto = false;
+                        } else {
+                            siHayObjeto = true;
+                        }
+                    }
+
+                    if (siHayObjeto) {
+                        int espacioLleno = 0;
+
+                        System.out.print("Que objeto deseas coger?: ");
+                        String objeto = scanner.nextLine();
+                        for (int i = 0; i < objetosMapa[i].length; i++) {
+                            if (objeto.equals(objetosMapa[habitacionActual][i])) {
+                                for (int j = 0; j < inventario.length; j++) {
+                                    if (inventario[j] == null) {
+                                        inventario[j] = objeto;
+                                        objetosMapa[habitacionActual][i] = null;
+                                        break;
+                                    } else {
+                                        espacioLleno++;
+                                    }
+
+                                    if (espacioLleno == inventario.length) {
+                                        System.out.println("El inventario esta lleno");
+                                    }
+                                }
+                            } else {
+                                System.out.println("Ese objeto no esta en esta habitacion");
+                            }
+                        }
+
+                    } else {
+                        System.out.println("En esta habitacion no hay objetos");
+                    }
 
                     break;
                 case "salir":
