@@ -107,8 +107,8 @@ public class Juego {
                     break;
                 case "coger":
                     boolean siHayObjeto = false;
-                    for (int i = 0; i < objetosMapa[i].length; i++) {
-                        if (objetosMapa[habitacionActual][i] == null) {
+                    for (int i = 0; i < objetosMapa[habitacionActual].length; i++) {
+                        if (objetosMapa[habitacionActual][i] != null) {
                             siHayObjeto = false;
                         } else {
                             siHayObjeto = true;
