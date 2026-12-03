@@ -13,7 +13,7 @@ public class Juego {
     // --- NÚCLEO: Definición de Datos (FASE 1) ---
     // Esta parte os la damos HECHA. Es el "contrato" del núcleo.
 
-    private static String descripcionJuego = "No recuerdas muy bien cómo, pero te encuentras en un cuartillo ubicado en un desguace y necesitas encontrar la forma de volver a casa, a lo lejos observas un coche que apenas logra arrancar, piensas que lo mejor es buscar en la zona piezas para repararlo. ";
+    private static String descripcionJuego = "No recuerdas muy bien cómo, pero te encuentras en un cuartillo ubicado en un desguace, necesitas encontrar la forma de volver a casa, a lo lejos observas un coche que apenas logra arrancar, piensas que lo mejor es buscar en la zona piezas para repararlo. ";
 
     // El mapa de habitaciones.
     // TODO: (Skin) ¡Rellenad esto con vuestras descripciones!
@@ -29,11 +29,11 @@ public class Juego {
     // Los objetos que hay en cada habitación.
     // TODO: (Skin) Rellenad esto con vuestros objetos
     private static String[][] objetosMapa = {
-            {null},           // Objetos en el cuartillo
-            {"llaveTaller"},           // Objetos en el camino
+            {null,null},           // Objetos en el cuartillo
+            {"llaveTaller",null},           // Objetos en el camino
             {"Batería", "Gasolina"},           // Objetos en el taller
             {"Bujía", "Ruedas"}, // Objetos en la caravana
-            {null} // objetos en la zona del coche
+            {null,null} // objetos en la zona del coche
     };
 
     // El inventario del jugador. Tamaño fijo.
@@ -55,6 +55,8 @@ public class Juego {
 
         // TODO 1a: Muestra la descripción general del juego
 
+        System.out.println(descripcionJuego);
+
         // TODO 1b: Muestra la descripción de la primera habitación
         // Pista: System.out.println(habitaciones[...]);
 
@@ -75,27 +77,15 @@ public class Juego {
             switch (comando) {
                 case "ayuda":
 
-                    System.out.println("==========================================");
-                    System.out.println("              MENU DE AYUDA               ");
-                    System.out.println("==========================================");
-                    System.out.println();
-                    System.out.println("COMANDOS DISPONIBLES:");
-                    System.out.println();
-                    System.out.println("ir derecha    - Ve a la habitacion derecha.");
-                    System.out.println("ir izquierda  - Ve a la habitacion izquierda.");
-                    System.out.println("mirar         - Describe la sala y sus objetos.");
-                    System.out.println("coger         - Guarda un objeto en el inventario.");
-                    System.out.println("inventario    - Muestra los objetos que tienes.");
-                    System.out.println("salir         - Termina el juego.");
-                    System.out.println();
-                    System.out.println("==========================================");
-
+                   mostrarAyuda();
 
                     break;
                 case "mirar":
 
                     break;
                 case "inventario":
+
+                    mostrarInventario();
 
                     break;
                 case "ir derecha":
@@ -127,11 +117,50 @@ public class Juego {
         scanner.close();
     }
 
-    /*
-    (Opcional - Buenas Prácticas)
-    Si el 'switch' se vuelve muy grande, podéis crear métodos privados
-    para organizar el código, por ejemplo:
-    private static void procesarComandoCoger(String comando) { ... }
-    private static void mostrarInfoHabitacion() { ... }
-    */
+    /**
+     * Muestra el inventario
+     */
+    private static void mostrarInventario(){
+
+        boolean vacio = true;
+
+        for (int i = 0; i < inventario.length; i++) {
+
+
+            if (inventario[i] == null){
+                continue;
+            }
+
+            vacio = false;
+            System.out.println(inventario[i]);
+
+        }
+
+        if (vacio){
+            System.out.println("El inventario está vacío");
+        }
+    }
+
+    /**
+     * Imprime el menu de ayuda.
+      */
+    private static void mostrarAyuda(){
+
+        System.out.println("==========================================");
+        System.out.println("              MENU DE AYUDA               ");
+        System.out.println("==========================================");
+        System.out.println();
+        System.out.println("COMANDOS DISPONIBLES:");
+        System.out.println();
+        System.out.println("ir derecha    - Ve a la habitación derecha.");
+        System.out.println("ir izquierda  - Ve a la habitación izquierda.");
+        System.out.println("mirar         - Describe la sala y sus objetos.");
+        System.out.println("coger         - Guarda un objeto en el inventario.");
+        System.out.println("inventario    - Muestra los objetos que tienes.");
+        System.out.println("salir         - Termina el juego.");
+        System.out.println();
+        System.out.println("==========================================");
+
+
+    }
 }
