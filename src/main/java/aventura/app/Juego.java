@@ -103,6 +103,7 @@ public class Juego {
                         System.out.println("No hay mas habitaciones a la DERECHA");
                     } else {
                         habitacionActual++;
+                        System.out.println(habitaciones[habitacionActual]);
                     }
                     break;
                 case "ir izquierda":
@@ -110,6 +111,7 @@ public class Juego {
                         System.out.println("No hay mas habitaciones a la IZQUIERDA");
                     } else {
                         habitacionActual--;
+                        System.out.println(habitaciones[habitacionActual]);
                     }
                     break;
                 case "coger":
