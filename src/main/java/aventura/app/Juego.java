@@ -60,8 +60,9 @@ public class Juego {
         System.out.println(descripcionJuego);
 
         // TODO 1b: Muestra la descripción de la primera habitación
-        // Pista: System.out.println(habitaciones[...]);
+        System.out.println(habitaciones[0]);
 
+        System.out.println("Escribe el comando (ayuda) para conseguir información");
 
         // TODO 2: Iniciar el bucle principal del juego (game loop)
         while (jugando) {
@@ -83,6 +84,8 @@ public class Juego {
 
                     break;
                 case "mirar":
+
+                    mostrarMirar();
 
                     break;
                 case "inventario":
@@ -202,6 +205,21 @@ public class Juego {
         System.out.println();
         System.out.println("==========================================");
 
+    }
 
+
+    /**
+     * Muestra los objetos de la habitacion actual y la descripcion de la habitación
+     */
+    public static void mostrarMirar(){
+
+        System.out.println(habitaciones[habitacionActual]);
+
+        for (int i = 0; i < objetosMapa[habitacionActual].length; i++) {
+
+            if (objetosMapa[habitacionActual][i] != null){
+                System.out.println(objetosMapa[habitacionActual][i]);
+            }
+        }
     }
 }
