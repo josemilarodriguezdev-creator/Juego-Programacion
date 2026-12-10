@@ -214,9 +214,8 @@ public class Juego {
         boolean siHayObjeto = false;
         for (int i = 0; i < objetosMapa[habitacionActual].length; i++) {
             if (objetosMapa[habitacionActual][i] != null) {
-                siHayObjeto = false;
-            } else {
                 siHayObjeto = true;
+                break;
             }
         }
 
@@ -231,6 +230,7 @@ public class Juego {
                         if (inventario[j] == null) {
                             inventario[j] = objeto;
                             objetosMapa[habitacionActual][i] = null;
+                            System.out.println("Objeto añadido al inventario con exito");
                             break;
                         } else {
                             espacioLleno++;
@@ -240,8 +240,10 @@ public class Juego {
                             System.out.println("El inventario esta lleno");
                         }
                     }
+                    break;
                 } else {
                     System.out.println("Ese objeto no esta en esta habitacion");
+                    break;
                 }
             }
 
