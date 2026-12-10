@@ -21,9 +21,9 @@ public class Juego {
     // TODO: (Skin) ¡Rellenad esto con vuestras descripciones!
     private static String[] habitaciones = {
             "Estas en un cuartillo de madera. Hay una puerta a la DERECHA.",  // Posición 0 (Cuartillo)
-            "Estas en el inicio del camino. Hay un taller a la IZQUIERDA y una caravana a la DERECHA.",  // Posición 1 (Camino)
-            "Estas en un taller. Hay un camino a la DERECHA.",  // Posición 2 (Taller)
-            "Estas en una caravana abandonada. Hay un coche reparable a la DERECHA y un camino a la IZQUIERDA.",  // Posición 3 (Caravana)
+            "Estas en el inicio del camino. Hay un taller a la DERECHA y vuelves al camino por la IZQUIERDA.",  // Posición 1 (Camino)
+            "Estas en un taller. Hay una caravana abandona a la DERECHA.",  // Posición 2 (Taller)
+            "Estas en una caravana abandonada. Hay un coche reparable a la DERECHA y vuelves al taller por la IZQUIERDA.",  // Posición 3 (Caravana)
             "Estas en un coche. Hay una caravana a la IZQUIERDA.",  // Posición 4 (Coche)
             // Borra las habitaciones y escribe las tuyas
     };
