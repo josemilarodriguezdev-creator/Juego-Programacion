@@ -12,6 +12,7 @@ import java.util.Scanner;
  */
 public class Juego {
 
+    public static Scanner scanner = new Scanner(System.in);
     // --- NÚCLEO: Definición de Datos (FASE 1) ---
     // Esta parte os la damos HECHA. Es el "contrato" del núcleo.
 
@@ -49,7 +50,6 @@ public class Juego {
 
     public static void main(String[] args) {
         // Puedes utilizar la clase MiEntradaSalida, que viviría en el paquete io
-        Scanner scanner = new Scanner(System.in);
         boolean jugando = true;
 
         System.out.println("¡Bienvenido a 'TU PROPIA AVENTURA'!");
@@ -94,63 +94,23 @@ public class Juego {
 
                     break;
                 case "ir derecha":
-                    if (habitacionActual == habitaciones.length-1) {
-                        System.out.println("No hay mas habitaciones a la DERECHA");
-                    } else {
-                        habitacionActual++;
-                        System.out.println(habitaciones[habitacionActual]);
-                    }
+
+                    moverDerecha();
+
                     break;
                 case "ir izquierda":
-                    if (habitacionActual == 0) {
-                        System.out.println("No hay mas habitaciones a la IZQUIERDA");
-                    } else {
-                        habitacionActual--;
-                        System.out.println(habitaciones[habitacionActual]);
-                    }
+
+                    moverIzquierda();
+
                     break;
                 case "coger":
-                    boolean siHayObjeto = false;
-                    for (int i = 0; i < objetosMapa[habitacionActual].length; i++) {
-                        if (objetosMapa[habitacionActual][i] != null) {
-                            siHayObjeto = false;
-                        } else {
-                            siHayObjeto = true;
-                        }
-                    }
 
-                    if (siHayObjeto) {
-                        int espacioLleno = 0;
-
-                        System.out.print("Que objeto deseas coger?: ");
-                        String objeto = scanner.nextLine();
-                        for (int i = 0; i < objetosMapa[i].length; i++) {
-                            if (objeto.equals(objetosMapa[habitacionActual][i])) {
-                                for (int j = 0; j < inventario.length; j++) {
-                                    if (inventario[j] == null) {
-                                        inventario[j] = objeto;
-                                        objetosMapa[habitacionActual][i] = null;
-                                        break;
-                                    } else {
-                                        espacioLleno++;
-                                    }
-
-                                    if (espacioLleno == inventario.length) {
-                                        System.out.println("El inventario esta lleno");
-                                    }
-                                }
-                            } else {
-                                System.out.println("Ese objeto no esta en esta habitacion");
-                            }
-                        }
-
-                    } else {
-                        System.out.println("En esta habitacion no hay objetos");
-                    }
+                    cogerObjeto();
 
                     break;
                 case "salir":
                     jugando = false;
+
                     break;
             }
 
@@ -220,6 +180,73 @@ public class Juego {
             if (objetosMapa[habitacionActual][i] != null){
                 System.out.println(objetosMapa[habitacionActual][i]);
             }
+        }
+    }
+
+    /**
+     * Sumas una posición para desplazarte a la derecha
+     */
+    public static void moverDerecha(){
+        if (habitacionActual == habitaciones.length-1) {
+            System.out.println("No hay mas habitaciones a la DERECHA");
+        } else {
+            habitacionActual++;
+            System.out.println(habitaciones[habitacionActual]);
+        }
+    }
+
+    /**
+     * Resta una posición para desplazarte a la izquierda
+     */
+    public static void moverIzquierda(){
+        if (habitacionActual == 0) {
+            System.out.println("No hay mas habitaciones a la IZQUIERDA");
+        } else {
+            habitacionActual--;
+            System.out.println(habitaciones[habitacionActual]);
+        }
+    }
+
+    /**
+     * Mira la sala si hay objetos o no para cogerlo y compara con el inventario
+     */
+    public static void cogerObjeto(){
+        boolean siHayObjeto = false;
+        for (int i = 0; i < objetosMapa[habitacionActual].length; i++) {
+            if (objetosMapa[habitacionActual][i] != null) {
+                siHayObjeto = false;
+            } else {
+                siHayObjeto = true;
+            }
+        }
+
+        if (siHayObjeto) {
+            int espacioLleno = 0;
+
+            System.out.print("Que objeto deseas coger?: ");
+            String objeto = scanner.nextLine();
+            for (int i = 0; i < objetosMapa[i].length; i++) {
+                if (objeto.equals(objetosMapa[habitacionActual][i])) {
+                    for (int j = 0; j < inventario.length; j++) {
+                        if (inventario[j] == null) {
+                            inventario[j] = objeto;
+                            objetosMapa[habitacionActual][i] = null;
+                            break;
+                        } else {
+                            espacioLleno++;
+                        }
+
+                        if (espacioLleno == inventario.length) {
+                            System.out.println("El inventario esta lleno");
+                        }
+                    }
+                } else {
+                    System.out.println("Ese objeto no esta en esta habitacion");
+                }
+            }
+
+        } else {
+            System.out.println("En esta habitacion no hay objetos");
         }
     }
 }
