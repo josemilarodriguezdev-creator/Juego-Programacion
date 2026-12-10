@@ -214,9 +214,9 @@ public class Juego {
         boolean siHayObjeto = false;
         for (int i = 0; i < objetosMapa[habitacionActual].length; i++) {
             if (objetosMapa[habitacionActual][i] != null) {
-                siHayObjeto = false;
-            } else {
                 siHayObjeto = true;
+            } else {
+                siHayObjeto = false;
             }
         }
 
