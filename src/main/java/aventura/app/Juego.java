@@ -150,7 +150,7 @@ public class Juego {
 
                     break;
                 case "salir":
-
+                    jugando = false;
                     break;
             }
 
